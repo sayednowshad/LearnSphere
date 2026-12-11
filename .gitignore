@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Expo & Metro caches
+.expo/
+dist/
+web-build/
+
+# Native build folders (if generated)
+android/
+ios/
+
+# Environment & OS files
+.env
+.env.local
+.DS_Store
+Thumbs.db
+
+# Logs
+npm-debug.*
+yarn-debug.*
+yarn-error.*
