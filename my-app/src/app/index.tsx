@@ -158,7 +158,6 @@ export default function HomeScreen() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<DockTab>('home');
 
-  // Auto-scrolling carousel state
   const flatListRef = useRef<FlatList<SpotlightSlide>>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
@@ -166,7 +165,6 @@ export default function HomeScreen() {
   const safeCategories = CATEGORIES ?? [];
   const safeAllResources = ALL_RESOURCES ?? [];
 
-  // Sync with global FloatingDock & top-right Wishlist navigation params
   useEffect(() => {
     if (params.tab && ['home', 'liked', 'perks'].includes(params.tab)) {
       setSearchQuery('');
@@ -234,10 +232,9 @@ export default function HomeScreen() {
   );
 
   const handleOpenCategory = (category: CategoryItem) => {
-    const route = CATEGORY_ROUTES[category.id];
-    if (route) {
-      router.push(route);
-    }
+    const route =
+      CATEGORY_ROUTES[category.id] ?? (`/category/${category.id}` as Href);
+    router.push(route);
   };
 
   const handlePressSlide = async (item: SpotlightSlide) => {
@@ -260,7 +257,7 @@ export default function HomeScreen() {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          {/* Top Brand Header with Pink-Orange Gradient Mark + Top-Right Wishlist */}
+          {/* Top Brand Header + Global Top-Right Wishlist */}
           <View style={styles.headerRow}>
             <View style={styles.brandGroup}>
               <View style={styles.brandTitleRow}>
@@ -273,7 +270,7 @@ export default function HomeScreen() {
                   <Ionicons name="layers" size={16} color="#FFFFFF" />
                 </LinearGradient>
                 <Text style={styles.brandTitle}>
-                  VaultX<Text style={styles.brandAccent}>.</Text>
+                  LaunchPad<Text style={styles.brandAccent}>.</Text>
                 </Text>
               </View>
 
@@ -322,7 +319,7 @@ export default function HomeScreen() {
             </Text>
           </View>
 
-          {/* Crisp White Search Input with Soft Warm Border */}
+          {/* Search Input */}
           <View style={styles.searchWrapper}>
             <Ionicons name="search-outline" size={18} color="#EA580C" />
             <TextInput
@@ -593,7 +590,7 @@ export default function HomeScreen() {
                 </>
               )}
 
-              {/* 2-Column Pure White & Warm Gradient Bento Grid */}
+              {/* 2-Column Bento Grid */}
               <View style={styles.section}>
                 <View style={styles.sectionHeader}>
                   <Text style={styles.sectionTitle}>Browse Vaults</Text>

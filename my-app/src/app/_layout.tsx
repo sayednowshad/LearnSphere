@@ -15,7 +15,6 @@ function RootNavigatorWithDock() {
   const { likedIds } = useSaved();
   const [activeTab, setActiveTab] = useState<DockTab>('home');
 
-  // Keep dock highlight synced when navigating back to Home or into categories
   useEffect(() => {
     if (pathname.startsWith('/category')) {
       setActiveTab('home');
