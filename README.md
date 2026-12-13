@@ -1,6 +1,6 @@
 <div align="center">
 
-# LaunchPad.
+# {LaunchPad}
 ### Zero Noise. Direct Official Redirects. The Curated Student and Builder Hub.
 
 [![Expo](https://img.shields.io/badge/Expo-SDK_52+-000020?style=for-the-badge&logo=expo&logoColor=white)](https://expo.dev)
